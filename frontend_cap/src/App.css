@@ -1,0 +1,272 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: #f5f0e8;
+  background-image: url('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  color: #2c2c2c;
+  min-height: 100vh;
+}
+
+/* ── Dashboard Layout ─────────────────────────────────────── */
+.dashboard {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+  border-bottom: 2px solid rgba(212, 201, 176, 0.6);
+  padding-bottom: 1.25rem;
+}
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.dashboard-header h1::before {
+  content: '🏄 ';
+}
+
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ── Section Cards ────────────────────────────────────────── */
+.section-card {
+  background: rgba(255, 253, 248, 0.88);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(26, 74, 90, 0.15);
+  border: 1px solid rgba(232, 224, 206, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.section-card h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  color: #1a4a5a;
+}
+
+/* ── Product Form ─────────────────────────────────────────── */
+.product-form h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  color: #1a4a5a;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #5a5040;
+}
+
+.form-group input {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #c8bfa8;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background-color: #fdfaf4;
+  color: #2c2c2c;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #2a8a7a;
+  box-shadow: 0 0 0 3px rgba(42, 138, 122, 0.15);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.form-error {
+  color: #b94040;
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+  padding: 0.55rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #2a8a7a;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #22756a;
+}
+
+.btn-secondary {
+  background-color: #e8e0ce;
+  color: #4a3f30;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #d4c9b0;
+}
+
+.btn-edit {
+  background-color: #eef6f4;
+  color: #2a8a7a;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  border: 1px solid #b8ddd8;
+}
+
+.btn-edit:hover {
+  background-color: #d4ede9;
+}
+
+/* ── Product Table ────────────────────────────────────────── */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.product-table th,
+.product-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e8e0ce;
+}
+
+.product-table th {
+  font-weight: 600;
+  color: #7a6a50;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: #f5f0e8;
+}
+
+.product-table tbody tr:hover {
+  background-color: #f5f0e8;
+}
+
+.product-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.empty-state {
+  color: #9a8f7a;
+  font-size: 0.95rem;
+  padding: 1rem 0;
+}
+
+/* ── Status Messages ──────────────────────────────────────── */
+.loading {
+  color: #7a6a50;
+  font-size: 0.95rem;
+}
+
+.fetch-error {
+  color: #b94040;
+  font-size: 0.95rem;
+}
+
+/* ── Modal ────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(26, 40, 35, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: rgba(255, 253, 248, 0.95);
+  border-radius: 14px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(26, 74, 90, 0.25);
+  border: 1px solid rgba(232, 224, 206, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #9a8f7a;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #2c2c2c;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .dashboard-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .section-card {
+    padding: 1.25rem;
+  }
+
+  .product-table th,
+  .product-table td {
+    padding: 0.65rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
